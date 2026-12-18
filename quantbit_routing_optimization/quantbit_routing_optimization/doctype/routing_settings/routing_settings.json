@@ -1,0 +1,211 @@
+{
+ "doctype": "DocType",
+ "name": "Routing Settings",
+ "module": "Quantbit Routing Optimization",
+ "engine": "InnoDB",
+ "custom": 0,
+ "field_order": [
+  "enable_route_optimisation",
+  "sb_provider",
+  "matrix_provider",
+  "fallback_to_haversine",
+  "sb_osrm",
+  "osrm_base_url",
+  "osrm_profile",
+  "col_o",
+  "osrm_timeout_seconds",
+  "osrm_matrix_chunk",
+  "sb_hav",
+  "detour_factor",
+  "col_h",
+  "avg_speed_kmph_fallback",
+  "sb_solver",
+  "default_objective",
+  "solver_time_limit_seconds",
+  "col_s",
+  "default_service_minutes",
+  "unassigned_penalty",
+  "sb_traffic",
+  "traffic_provider",
+  "use_traffic_for",
+  "col_t",
+  "traffic_api_base_url",
+  "traffic_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "enable_route_optimisation",
+   "fieldtype": "Check",
+   "label": "Enable Route Optimisation",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_provider",
+   "fieldtype": "Section Break",
+   "label": "Matrix Provider"
+  },
+  {
+   "fieldname": "matrix_provider",
+   "fieldtype": "Select",
+   "label": "Matrix Provider",
+   "options": "Haversine\nOSRM",
+   "default": "Haversine",
+   "description": "Haversine needs no server (straight-line x detour factor). OSRM uses real roads."
+  },
+  {
+   "fieldname": "fallback_to_haversine",
+   "fieldtype": "Check",
+   "label": "Fallback To Haversine",
+   "default": "1",
+   "description": "If the chosen provider is down, plan with Haversine and say so on the plan."
+  },
+  {
+   "fieldname": "sb_osrm",
+   "fieldtype": "Section Break",
+   "label": "OSRM",
+   "depends_on": "eval:doc.matrix_provider=='OSRM'"
+  },
+  {
+   "fieldname": "osrm_base_url",
+   "fieldtype": "Data",
+   "label": "OSRM Base URL",
+   "default": "http://127.0.0.1:5000"
+  },
+  {
+   "fieldname": "osrm_profile",
+   "fieldtype": "Data",
+   "label": "OSRM Profile",
+   "default": "driving"
+  },
+  {
+   "fieldname": "col_o",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "osrm_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "OSRM Timeout (s)",
+   "default": "30"
+  },
+  {
+   "fieldname": "osrm_matrix_chunk",
+   "fieldtype": "Int",
+   "label": "OSRM Matrix Chunk",
+   "default": "100",
+   "description": "Max coordinates per /table request; larger plans are split."
+  },
+  {
+   "fieldname": "sb_hav",
+   "fieldtype": "Section Break",
+   "label": "Haversine Fallback"
+  },
+  {
+   "fieldname": "detour_factor",
+   "fieldtype": "Float",
+   "label": "Detour Factor",
+   "default": "1.3",
+   "description": "Road distance = straight line x this."
+  },
+  {
+   "fieldname": "col_h",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "avg_speed_kmph_fallback",
+   "fieldtype": "Float",
+   "label": "Average Speed (km/h)",
+   "default": "40"
+  },
+  {
+   "fieldname": "sb_solver",
+   "fieldtype": "Section Break",
+   "label": "Solver"
+  },
+  {
+   "fieldname": "default_objective",
+   "fieldtype": "Select",
+   "label": "Default Objective",
+   "options": "Minimise Distance\nMinimise Time\nMinimise Cost\nBalanced",
+   "default": "Minimise Distance"
+  },
+  {
+   "fieldname": "solver_time_limit_seconds",
+   "fieldtype": "Int",
+   "label": "Solver Time Limit Seconds",
+   "default": "10"
+  },
+  {
+   "fieldname": "col_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_service_minutes",
+   "fieldtype": "Int",
+   "label": "Default Service Minutes",
+   "default": "15",
+   "description": "Used when a job gives no service time."
+  },
+  {
+   "fieldname": "unassigned_penalty",
+   "fieldtype": "Int",
+   "label": "Unassigned Penalty",
+   "default": "1000000",
+   "description": "Cost of leaving a job unserved. Higher = serve at any price."
+  },
+  {
+   "fieldname": "sb_traffic",
+   "fieldtype": "Section Break",
+   "label": "Traffic (reserved for a later integration)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "traffic_provider",
+   "fieldtype": "Select",
+   "label": "Traffic Provider",
+   "options": "None",
+   "default": "None",
+   "read_only": 1,
+   "description": "No traffic provider is installed yet. Another provider registers itself through the quantbit_routing_providers hook and appears here."
+  },
+  {
+   "fieldname": "use_traffic_for",
+   "fieldtype": "Select",
+   "label": "Use Traffic For",
+   "options": "Off\nETA only\nPlanning and ETA",
+   "default": "Off"
+  },
+  {
+   "fieldname": "col_t",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "traffic_api_base_url",
+   "fieldtype": "Data",
+   "label": "Traffic API Base URL"
+  },
+  {
+   "fieldname": "traffic_api_key",
+   "fieldtype": "Password",
+   "label": "Traffic API Key"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1
+}

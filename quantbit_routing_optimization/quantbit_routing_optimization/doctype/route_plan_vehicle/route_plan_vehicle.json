@@ -1,0 +1,208 @@
+{
+ "doctype": "DocType",
+ "name": "Route Plan Vehicle",
+ "module": "Quantbit Routing Optimization",
+ "engine": "InnoDB",
+ "custom": 0,
+ "field_order": [
+  "vehicle",
+  "driver",
+  "driver_override",
+  "override_reason",
+  "vehicle_type",
+  "existing_trip",
+  "col1",
+  "capacity_weight",
+  "capacity_volume",
+  "cost_per_km",
+  "max_route_minutes",
+  "sb_shift",
+  "shift_start",
+  "shift_end",
+  "col2",
+  "start_location",
+  "start_lat",
+  "start_lng",
+  "end_location",
+  "end_lat",
+  "end_lng",
+  "sb_avail",
+  "availability_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Vehicle",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Driver",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "driver_override",
+   "fieldtype": "Check",
+   "label": "Driver Warning Accepted",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Set when the planner chose to continue after a rest or driving-hours warning."
+  },
+  {
+   "fieldname": "override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Reason",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "driver_override"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "fieldtype": "Data",
+   "label": "Vehicle Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "existing_trip",
+   "fieldtype": "Link",
+   "label": "Trip To Re-sequence",
+   "options": "Transport Trip",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Set when the plan covers a draft trip: that trip is re-sequenced, not duplicated."
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "capacity_weight",
+   "fieldtype": "Float",
+   "label": "Capacity Weight",
+   "description": "0 = unlimited",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "capacity_volume",
+   "fieldtype": "Float",
+   "label": "Capacity Volume",
+   "description": "0 = unlimited"
+  },
+  {
+   "fieldname": "cost_per_km",
+   "fieldtype": "Currency",
+   "label": "Cost Per Km"
+  },
+  {
+   "fieldname": "max_route_minutes",
+   "fieldtype": "Int",
+   "label": "Max Route Minutes",
+   "description": "0 = shift length only"
+  },
+  {
+   "fieldname": "sb_shift",
+   "fieldtype": "Section Break",
+   "label": "Shift and Depot"
+  },
+  {
+   "fieldname": "shift_start",
+   "fieldtype": "Datetime",
+   "label": "Shift Start"
+  },
+  {
+   "fieldname": "shift_end",
+   "fieldtype": "Datetime",
+   "label": "Shift End"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_location",
+   "fieldtype": "Link",
+   "label": "Start Location",
+   "options": "Logistics Location"
+  },
+  {
+   "fieldname": "start_lat",
+   "fieldtype": "Float",
+   "label": "Start Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "start_lng",
+   "fieldtype": "Float",
+   "label": "Start Longitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "end_location",
+   "fieldtype": "Link",
+   "label": "End Location",
+   "options": "Logistics Location",
+   "description": "Blank = returns to start."
+  },
+  {
+   "fieldname": "end_lat",
+   "fieldtype": "Float",
+   "label": "End Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "end_lng",
+   "fieldtype": "Float",
+   "label": "End Longitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "sb_avail",
+   "fieldtype": "Section Break",
+   "label": "Availability"
+  },
+  {
+   "fieldname": "availability_note",
+   "fieldtype": "Small Text",
+   "label": "Availability Notes",
+   "read_only": 1,
+   "description": "Filled when the plan is solved: why the vehicle was not used, or the time it is free."
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "Route Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

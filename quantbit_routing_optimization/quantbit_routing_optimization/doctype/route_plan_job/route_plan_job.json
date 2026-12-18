@@ -1,0 +1,256 @@
+{
+ "doctype": "DocType",
+ "name": "Route Plan Job",
+ "module": "Quantbit Routing Optimization",
+ "engine": "InnoDB",
+ "custom": 0,
+ "field_order": [
+  "transport_job",
+  "group",
+  "existing_trip",
+  "trip_status",
+  "preferred_vehicle",
+  "locked_on_trip",
+  "col1",
+  "priority",
+  "weight",
+  "volume",
+  "vehicle_type",
+  "sharing",
+  "sb_pickup",
+  "pickup_location",
+  "pickup_lat",
+  "pickup_lng",
+  "col2",
+  "ready_from",
+  "pickup_by",
+  "pickup_service_minutes",
+  "sb_delivery",
+  "delivery_location",
+  "delivery_lat",
+  "delivery_lng",
+  "col3",
+  "deliver_from",
+  "deliver_by",
+  "delivery_service_minutes",
+  "sb_rules",
+  "constraint_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "transport_job",
+   "fieldtype": "Link",
+   "label": "Transport Job",
+   "options": "Transport Job",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Pick a job: the rest of the row fills from it."
+  },
+  {
+   "fieldname": "group",
+   "fieldtype": "Data",
+   "label": "Customer",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "existing_trip",
+   "fieldtype": "Link",
+   "label": "Trip",
+   "options": "Transport Trip",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "The live trip already carrying this job, if any."
+  },
+  {
+   "fieldname": "trip_status",
+   "fieldtype": "Data",
+   "label": "Trip Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "preferred_vehicle",
+   "fieldtype": "Link",
+   "label": "Use Vehicle",
+   "options": "Vehicle",
+   "description": "Optional. Forces this job onto the chosen vehicle (set by Move on the review board)."
+  },
+  {
+   "fieldname": "locked_on_trip",
+   "fieldtype": "Check",
+   "label": "Trip Cannot Change",
+   "read_only": 1,
+   "description": "The job is on a trip that is already dispatched or finished."
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Normal\nHigh\nCritical",
+   "default": "Normal"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "fieldtype": "Data",
+   "label": "Required Vehicle Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sharing",
+   "fieldtype": "Select",
+   "label": "Sharing",
+   "options": "Any\nSame Group Only\nAlone",
+   "default": "Any",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_pickup",
+   "fieldtype": "Section Break",
+   "label": "Pickup"
+  },
+  {
+   "fieldname": "pickup_location",
+   "fieldtype": "Link",
+   "label": "Pickup Location",
+   "options": "Logistics Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_lat",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_lng",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ready_from",
+   "fieldtype": "Datetime",
+   "label": "Pickup From"
+  },
+  {
+   "fieldname": "pickup_by",
+   "fieldtype": "Datetime",
+   "label": "Pickup By"
+  },
+  {
+   "fieldname": "pickup_service_minutes",
+   "fieldtype": "Int",
+   "label": "Pickup Service Minutes"
+  },
+  {
+   "fieldname": "sb_delivery",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "delivery_location",
+   "fieldtype": "Link",
+   "label": "Delivery Location",
+   "options": "Logistics Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_lat",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_lng",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deliver_from",
+   "fieldtype": "Datetime",
+   "label": "Delivery From"
+  },
+  {
+   "fieldname": "deliver_by",
+   "fieldtype": "Datetime",
+   "label": "Delivery By"
+  },
+  {
+   "fieldname": "delivery_service_minutes",
+   "fieldtype": "Int",
+   "label": "Delivery Service Minutes"
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules Applied"
+  },
+  {
+   "fieldname": "constraint_note",
+   "fieldtype": "Small Text",
+   "label": "Planning Notes",
+   "read_only": 1,
+   "description": "Filled when the plan is solved: what blocked or limited this job."
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "Route Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

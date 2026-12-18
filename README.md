@@ -1,33 +1,12 @@
-### Quantbit Routing Optimization
+# Quantbit Routing Optimization
 
-Route optimisation (VRP) with OSRM and OR-Tools
+Route planning (pickup-and-delivery VRP) for Frappe sites. Optional add-on: it works alone and lights up an integration for each host app it finds.
 
-### Installation
+- **Engine** (`engine/`): OR-Tools solver. It reads a time and distance matrix from a swappable provider (Haversine, OSRM, and a reserved hook for traffic sources).
+- **Adapters** (`adapters/`): where jobs and vehicles come from and what an accepted plan creates. The **TMS** adapter loads open Transport Jobs and creates draft Transport Trips. It is enabled on every `bench migrate` only if `quantbit_3pl` is installed.
+- **DocTypes**: Routing Settings, Route Plan Run (with Job, Vehicle, Result Stop and Unassigned tables).
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+Install: `bench get-app <repo>`, `bench --site <site> install-app quantbit_routing_optimization`, `bench --site <site> migrate`.
+OSRM setup: `quantbit_routing_optimization/docs/OSRM_SETUP.md`. Tests: `python -m unittest quantbit_routing_optimization.tests.test_engine`.
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app quantbit_routing_optimization
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/quantbit_routing_optimization
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
-
-mit
+Extension points (in any app's hooks.py): `quantbit_routing_providers`, `quantbit_routing_adapters`.

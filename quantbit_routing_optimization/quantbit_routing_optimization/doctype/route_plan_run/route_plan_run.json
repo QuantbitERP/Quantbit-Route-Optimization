@@ -1,0 +1,294 @@
+{
+ "doctype": "DocType",
+ "name": "Route Plan Run",
+ "module": "Quantbit Routing Optimization",
+ "engine": "InnoDB",
+ "custom": 0,
+ "field_order": [
+  "naming_series",
+  "title",
+  "plan_date",
+  "company",
+  "adapter",
+  "col1",
+  "status",
+  "objective",
+  "plan_start",
+  "depot_location",
+  "return_to_start",
+  "sb_inputs",
+  "jobs",
+  "vehicles",
+  "sb_review",
+  "review_board",
+  "sb_summary",
+  "matrix_provider_used",
+  "traffic_used",
+  "solver_seconds",
+  "col2",
+  "total_distance_km",
+  "total_duration_minutes",
+  "estimated_cost",
+  "vehicles_used",
+  "jobs_assigned",
+  "jobs_unassigned",
+  "sb_results",
+  "results",
+  "sb_un",
+  "unassigned",
+  "sb_log",
+  "created_documents",
+  "error_log"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "RPR-.YYYY.-.#####",
+   "default": "RPR-.YYYY.-.#####",
+   "hidden": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "hidden": 1
+  },
+  {
+   "fieldname": "plan_date",
+   "fieldtype": "Date",
+   "label": "Plan Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "adapter",
+   "fieldtype": "Select",
+   "label": "Adapter",
+   "options": "TMS",
+   "default": "TMS",
+   "hidden": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSolving\nSolved\nFailed\nAccepted",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Select",
+   "label": "Objective",
+   "options": "Minimise Distance\nMinimise Time\nMinimise Cost\nBalanced"
+  },
+  {
+   "fieldname": "plan_start",
+   "fieldtype": "Datetime",
+   "label": "Planning Horizon Start",
+   "reqd": 1,
+   "description": "Time zero for the solver. Time windows are measured from here."
+  },
+  {
+   "fieldname": "depot_location",
+   "fieldtype": "Link",
+   "label": "Default Depot",
+   "options": "Logistics Location",
+   "description": "Used for vehicles with no start location."
+  },
+  {
+   "fieldname": "return_to_start",
+   "fieldtype": "Check",
+   "label": "Vehicles Return To Start",
+   "default": "0",
+   "description": "Off: a route ends at its last delivery. On: it counts the empty drive back to the start, which uses up driver hours."
+  },
+  {
+   "fieldname": "sb_inputs",
+   "fieldtype": "Section Break",
+   "label": "Jobs and Vehicles"
+  },
+  {
+   "fieldname": "jobs",
+   "fieldtype": "Table",
+   "label": "Jobs",
+   "options": "Route Plan Job"
+  },
+  {
+   "fieldname": "vehicles",
+   "fieldtype": "Table",
+   "label": "Vehicles",
+   "options": "Route Plan Vehicle"
+  },
+  {
+   "fieldname": "sb_review",
+   "fieldtype": "Section Break",
+   "label": "Review",
+   "depends_on": "eval:doc.status=='Solved' || doc.status=='Accepted'"
+  },
+  {
+   "fieldname": "review_board",
+   "fieldtype": "HTML",
+   "label": "Review Board"
+  },
+  {
+   "fieldname": "sb_summary",
+   "fieldtype": "Section Break",
+   "label": "Result",
+   "depends_on": "eval:doc.status=='Solved' || doc.status=='Accepted'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "matrix_provider_used",
+   "fieldtype": "Data",
+   "label": "Matrix Provider Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "traffic_used",
+   "fieldtype": "Check",
+   "label": "Traffic Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "solver_seconds",
+   "fieldtype": "Float",
+   "label": "Solver Seconds",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_distance_km",
+   "fieldtype": "Float",
+   "label": "Total Distance (km)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_duration_minutes",
+   "fieldtype": "Float",
+   "label": "Total Duration Minutes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "estimated_cost",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicles_used",
+   "fieldtype": "Int",
+   "label": "Vehicles Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jobs_assigned",
+   "fieldtype": "Int",
+   "label": "Jobs Assigned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jobs_unassigned",
+   "fieldtype": "Int",
+   "label": "Jobs Unassigned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_results",
+   "fieldtype": "Section Break",
+   "label": "Proposed Routes"
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Table",
+   "label": "Route Stops",
+   "options": "Route Plan Result Stop",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_un",
+   "fieldtype": "Section Break",
+   "label": "Unassigned",
+   "depends_on": "eval:doc.unassigned && doc.unassigned.length"
+  },
+  {
+   "fieldname": "unassigned",
+   "fieldtype": "Table",
+   "label": "Unassigned",
+   "options": "Route Plan Unassigned",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_log",
+   "fieldtype": "Section Break",
+   "label": "Log",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "created_documents",
+   "fieldtype": "Small Text",
+   "label": "Created Documents",
+   "read_only": 1,
+   "description": "Documents created when the plan was accepted."
+  },
+  {
+   "fieldname": "error_log",
+   "fieldtype": "Long Text",
+   "label": "Error Log",
+   "read_only": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "Route Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "autoname": "naming_series:",
+ "title_field": "title",
+ "track_changes": 1
+}

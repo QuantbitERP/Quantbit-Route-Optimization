@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "Route Plan Result Stop",
+ "module": "Quantbit Routing Optimization",
+ "engine": "InnoDB",
+ "custom": 0,
+ "field_order": [
+  "vehicle",
+  "sequence",
+  "stop_type",
+  "location",
+  "reference_doctype",
+  "reference_name",
+  "col1",
+  "planned_arrival",
+  "planned_departure",
+  "leg_distance_km",
+  "leg_minutes",
+  "traffic_delay_minutes",
+  "load_weight",
+  "latitude",
+  "longitude"
+ ],
+ "fields": [
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Vehicle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stop_type",
+   "fieldtype": "Select",
+   "label": "Stop Type",
+   "options": "Start\nPickup\nDelivery\nEnd",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Source DocType",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Data",
+   "label": "Source Document",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_arrival",
+   "fieldtype": "Datetime",
+   "label": "Planned Arrival",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "planned_departure",
+   "fieldtype": "Datetime",
+   "label": "Planned Departure"
+  },
+  {
+   "fieldname": "leg_distance_km",
+   "fieldtype": "Float",
+   "label": "Leg Distance (km)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "leg_minutes",
+   "fieldtype": "Float",
+   "label": "Leg Minutes"
+  },
+  {
+   "fieldname": "traffic_delay_minutes",
+   "fieldtype": "Float",
+   "label": "Traffic Delay (min)",
+   "read_only": 1,
+   "description": "Filled only when a traffic provider is enabled."
+  },
+  {
+   "fieldname": "load_weight",
+   "fieldtype": "Float",
+   "label": "Load After Stop (weight)"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "9"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "9"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "Route Planner",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1,
+   "export": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1
+}

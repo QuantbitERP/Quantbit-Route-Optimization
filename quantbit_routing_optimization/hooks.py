@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe", "erpnext", "quantbit_3pl"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -279,3 +279,18 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# Install wiring: see install.py. The TMS bridge (custom fields, permissions) is decided on every migrate.
+before_install = "quantbit_routing_optimization.install.before_install"
+after_install = "quantbit_routing_optimization.install.after_install"
+after_migrate = "quantbit_routing_optimization.install.after_migrate"
+before_uninstall = "quantbit_routing_optimization.install.before_uninstall"
+
+# Plug-in points other apps can use (see engine/providers/traffic_stub.py):
+# quantbit_routing_providers = {"Provider Name": "dotted.path.Class"}
+# quantbit_routing_adapters = {"Adapter Name": "dotted.path.Class"}
+
+# Buttons on TMS screens. Frappe loads these only for the matching DocType, so they do nothing where TMS is absent.
+doctype_list_js = {"Transport Job": "public/js/tms_job_list.js"}
+doctype_js = {"Transport Trip": "public/js/tms_trip.js", "Transport Job": "public/js/tms_job.js"}
